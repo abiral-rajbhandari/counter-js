@@ -1,15 +1,35 @@
 const container = document.querySelector(".container");
 const countDisplay = document.querySelector(".count");
-const increment = document.querySelector(".increment");
-const decrement = document.querySelector(".decrement");
+const incrementBtn = document.querySelector(".increment-btn");
+const decrementBtn = document.querySelector(".decrement-btn");
+const toggleThemeBtn = document.querySelector(".toggle-theme-btn");
 
-// You have to convert it with Number() because HTML only stores text (strings), not actual numbers, and JavaScript treats the + operator differently depending on the data type.
-increment.addEventListener("click", () => {
-  let currentCount = Number(countDisplay.textContent);
-  countDisplay.textContent = currentCount + 1;
+// Increment Button Logic
+incrementBtn.addEventListener("click", () => {
+  // Convert the count value to Number() because DOM element stores textContent as a string
+  let currentCount = Number(countDisplay.textContent); // Grab the count value from DOM element "countDisplay"
+  currentCount++; // Increment currentCount value
+  countDisplay.textContent = currentCount; // Update DOM Element "countDisplay" with a new incremented value
 });
 
-decrement.addEventListener("click", () => {
+// Decrement Button Logic
+decrementBtn.addEventListener("click", () => {
   let currentCount = Number(countDisplay.textContent);
-  countDisplay.textContent = currentCount - 1;
+  currentCount--;
+  countDisplay.textContent = currentCount;
+});
+
+// Toggle Theme Logic
+toggleThemeBtn.addEventListener("click", () => {
+  container.classList.toggle("dark-container");
+  // incrementBtn.classList.toggle("dark-incrementBtn")
+  if (toggleThemeBtn.textContent === "Light Mode") {
+    toggleThemeBtn.textContent = "Dark Mode";
+    toggleThemeBtn.style.backgroundColor = "red";
+    toggleThemeBtn.style.color = "white";
+  } else if (toggleThemeBtn.textContent === "Dark Mode") {
+    toggleThemeBtn.textContent = "Light Mode";
+    toggleThemeBtn.style.backgroundColor = "green";
+    toggleThemeBtn.style.color = "white";
+  }
 });
